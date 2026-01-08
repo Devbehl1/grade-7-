@@ -1,0 +1,49 @@
+:root{
+    --primary: #1976d2;
+    --bg: linear-gradient(to bottom, #ffffff, #f7fbff);
+    --text: #333;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height:1.6;
+    color:var(--text);
+    background:var(--bg);
+    padding:20px;
+}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+h1{font-size:2.4rem;color:var(--primary);text-align:center;margin:18px 0}
+h2{font-size:1.2rem;color:rgba(0,0,0,0.8);margin-top:24px}
+p{font-size:1rem;margin:12px 0}
+ul{list-style:none;padding:20px;margin:20px 0;background:#fff;border-radius:10px;box-shadow:0 6px 12px rgba(0,0,0,0.06)}
+/* responsive grid for homepage links */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+li{margin:0}
+.link-thumb{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 8px;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,0.08)}
+a{color:var(--primary);text-decoration:none;font-weight:700;display:inline-block;padding:10px 14px;border-radius:6px;border:2px solid var(--primary);transition:all .2s}
+a:hover{background:var(--primary);color:#fff}
+.nav{text-align:center;margin:20px 0}
+.footer{text-align:center;color:#666;font-style:italic;margin-top:30px}
+.image-section{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.content-img{width:100%;max-width:520px;height:auto;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,0.12)}
+.highlight{background:#fff;padding:18px;border-radius:10px;border:3px solid rgba(0,0,0,0.06);margin:20px 0}
+hr{border:0;height:4px;background:var(--primary);border-radius:4px;margin:36px 0}
+
+/* Make links full width on small screens for easier tapping */
+@media (max-width:600px){
+    h1{font-size:1.6rem}
+    h2{font-size:1rem}
+    p{font-size:0.98rem;padding:0}
+    .container{padding:0 12px}
+    .link-thumb{height:140px}
+    a{display:block;width:100%;text-align:center}
+    .content-img{max-width:100%;height:auto;margin:0}
+    ul{padding:16px}
+}
+
+@media (max-width:400px){
+    h1{font-size:1.3rem}
+    .link-thumb{height:120px}
+}
