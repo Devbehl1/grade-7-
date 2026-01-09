@@ -17,17 +17,23 @@ body{
 h1{font-size:2.4rem;color:var(--primary);text-align:center;margin:18px 0}
 h2{font-size:1.2rem;color:rgba(0,0,0,0.8);margin-top:24px}
 p{font-size:1rem;margin:12px 0}
+a{color:var(--primary);text-decoration:none;font-weight:700;display:inline-block;padding:10px 14px;border-radius:6px;border:2px solid var(--primary);transition:all .2s}
+
 ul{list-style:none;padding:20px;margin:20px 0;background:#fff;border-radius:10px;box-shadow:0 6px 12px rgba(0,0,0,0.06)}
 /* responsive grid for homepage links */
-.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:start}
 li{margin:0}
-.link-thumb{width:100%;height:350px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 8px;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,0.08)}
+.link-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin:0 auto 8px;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,0.08)}
+
+/* Ensure anchors stay readable and tappable */
+a{color:var(--primary);text-decoration:none;font-weight:700;display:inline-block;padding:10px 14px;border-radius:6px;border:2px solid var(--primary);transition:all .2s}
 a{color:var(--primary);text-decoration:none;font-weight:700;display:inline-block;padding:10px 14px;border-radius:6px;border:2px solid var(--primary);transition:all .2s}
 a:hover{background:var(--primary);color:#fff}
 .nav{text-align:center;margin:20px 0}
 .footer{text-align:center;color:#666;font-style:italic;margin-top:30px}
-.image-section{display:flex;gap:16px;justify-content:center;height:450px;}
-.content-img{width:100%;max-width:520px;height:auto;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,0.12)}
+.image-section{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.image-text{display:block}
+.content-img{width:100%;max-width:720px;height:400px;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,0.12)}
 .highlight{background:#fff;padding:18px;border-radius:10px;border:3px solid rgba(0,0,0,0.06);margin:20px 0}
 hr{border:0;height:4px;background:var(--primary);border-radius:4px;margin:36px 0}
 
@@ -46,4 +52,28 @@ hr{border:0;height:4px;background:var(--primary);border-radius:4px;margin:36px 0
 @media (max-width:400px){
     h1{font-size:1.3rem}
     .link-thumb{height:120px}
+}
+
+/* Mid / Large screens: show image sections side-by-side and keep homepage links in a single row */
+@media (min-width:800px){
+    .image-section{flex-direction:row;align-items:flex-start}
+    .image-text{padding-left:18px;max-width:560px}
+    .content-img{max-width:480px}
+}
+
+@media (min-width:1024px){
+   /* Homepage: arrange 2 cards on top row and 3 on bottom row */
+    .links-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:24px;padding:20px}
+    .links-grid li{flex:initial;background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 14px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;text-align:center}
+    /* Place first two items on the top row with a centered gap */
+    .links-grid li:nth-child(1){grid-column:1}
+    .links-grid li:nth-child(2){grid-column:3}
+    /* Place the remaining three items on the second row, filling columns 1-3 */
+    .links-grid li:nth-child(3){grid-column:1}
+    .links-grid li:nth-child(4){grid-column:2}
+    .links-grid li:nth-child(5){grid-column:3}
+    .link-thumb{aspect-ratio:4/3;border-radius:8px}
+    .links-grid a{margin-top:8px;padding:8px 12px;font-size:1rem}
+    .links-grid li .link-thumb{max-height:180px}
+    .image-section{flex-wrap:nowrap}
 }
